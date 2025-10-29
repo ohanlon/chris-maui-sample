@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:chart="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+             xmlns:vm="clr-namespace:CrmApp.ViewModels"
+             x:Class="CrmApp.MainPage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <!-- Hero Panel -->
+            <Border BackgroundColor="#2E3440" StrokeThickness="0" Padding="30">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <StackLayout>
+                    <Label Text="Transform Your Business with Data-Driven Insights" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    
+                    <Label Text="Unlock the power of your CRM data to drive revenue growth and customer success" 
+                           FontSize="16" 
+                           TextColor="#D8DEE9"
+                           HorizontalOptions="Center"
+                           Margin="0,10,0,20" />
+                    
+                    <Button Text="Get Started Today" 
+                            BackgroundColor="#5E81AC" 
+                            TextColor="White"
+                            CornerRadius="25"
+                            WidthRequest="200"
+                            HeightRequest="50"
+                            HorizontalOptions="Center"
+                            FontAttributes="Bold" />
+                </StackLayout>
+            </Border>
+
+            <!-- Dashboard Title -->
+            <Label Text="Performance Dashboard" 
+                   FontSize="28" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2E3440"
+                   Margin="0,20,0,10" />
+
+            <!-- Charts Container -->
+            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*" RowSpacing="25">
+                
+                <!-- Revenue Chart -->
+                <Border Grid.Row="0" BackgroundColor="White" StrokeThickness="0" Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <StackLayout>
+                        <Label Text="Year to Date Revenue by Department" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#2E3440"
+                               Margin="0,0,0,15" />
+                        
+                        <chart:SfCartesianChart HeightRequest="300">
+                            <chart:SfCartesianChart.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RevenueChartTappedCommand}" />
+                            </chart:SfCartesianChart.GestureRecognizers>
+                            
+                            <chart:SfCartesianChart.XAxes>
+                                <chart:CategoryAxis ShowMajorGridLines="False" />
+                            </chart:SfCartesianChart.XAxes>
+                            
+                            <chart:SfCartesianChart.YAxes>
+                                <chart:NumericalAxis ShowMajorGridLines="True" />
+                            </chart:SfCartesianChart.YAxes>
+                            
+                            <chart:ColumnSeries ItemsSource="{Binding RevenueData}"
+                                              XBindingPath="Department"
+                                              YBindingPath="Value"
+                                              Fill="#81C784" />
+                        </chart:SfCartesianChart>
+                    </StackLayout>
+                </Border>
+
+                <!-- Expenditure Chart -->
+                <Border Grid.Row="1" BackgroundColor="White" StrokeThickness="0" Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <StackLayout>
+                        <Label Text="Year to Date Expenditure by Department" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#2E3440"
+                               Margin="0,0,0,15" />
+                        
+                        <chart:SfCartesianChart HeightRequest="300">
+                            <chart:SfCartesianChart.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ExpenditureChartTappedCommand}" />
+                            </chart:SfCartesianChart.GestureRecognizers>
+                            
+                            <chart:SfCartesianChart.XAxes>
+                                <chart:CategoryAxis ShowMajorGridLines="False" />
+                            </chart:SfCartesianChart.XAxes>
+                            
+                            <chart:SfCartesianChart.YAxes>
+                                <chart:NumericalAxis ShowMajorGridLines="True" />
+                            </chart:SfCartesianChart.YAxes>
+                            
+                            <chart:ColumnSeries ItemsSource="{Binding ExpenditureData}"
+                                              XBindingPath="Department"
+                                              YBindingPath="Value"
+                                              Fill="#E57373" />
+                        </chart:SfCartesianChart>
+                    </StackLayout>
+                </Border>
+
+                <!-- Customer Conversion Chart -->
+                <Border Grid.Row="2" BackgroundColor="White" StrokeThickness="0" Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <StackLayout>
+                        <Label Text="Customer Conversions by Department" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#2E3440"
+                               Margin="0,0,0,15" />
+                        
+                        <chart:SfCartesianChart HeightRequest="300">
+                            <chart:SfCartesianChart.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ConversionChartTappedCommand}" />
+                            </chart:SfCartesianChart.GestureRecognizers>
+                            
+                            <chart:SfCartesianChart.XAxes>
+                                <chart:CategoryAxis ShowMajorGridLines="False" />
+                            </chart:SfCartesianChart.XAxes>
+                            
+                            <chart:SfCartesianChart.YAxes>
+                                <chart:NumericalAxis ShowMajorGridLines="True" />
+                            </chart:SfCartesianChart.YAxes>
+                            
+                            <chart:ColumnSeries ItemsSource="{Binding ConversionData}"
+                                              XBindingPath="Department"
+                                              YBindingPath="Value"
+                                              Fill="#64B5F6" />
+                        </chart:SfCartesianChart>
+                    </StackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsVisible="{Binding IsBusy}" 
+                             IsRunning="{Binding IsBusy}"
+                             Color="#5E81AC"
+                             HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

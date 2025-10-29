@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CrmApp.ViewModels"
+             x:Class="CrmApp.Views.CustomerDetailsPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="20" RowSpacing="15">
+        
+        <!-- Search Bar -->
+        <SearchBar Grid.Row="0" 
+                   Text="{Binding SearchText}" 
+                   Placeholder="Search customers..."
+                   BackgroundColor="White"
+                   TextColor="Black" />
+
+        <!-- Filter Options -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto">
+            <Picker Grid.Column="0" 
+                    Title="Filter by Status"
+                    ItemsSource="{Binding StatusOptions}"
+                    SelectedItem="{Binding StatusFilter}"
+                    BackgroundColor="White" />
+            
+            <Button Grid.Column="1" 
+                    Text="Clear"
+                    Command="{Binding ClearFilterCommand}"
+                    BackgroundColor="#FF7043"
+                    TextColor="White"
+                    CornerRadius="5"
+                    Padding="10,8"
+                    Margin="10,0,0,0" />
+            
+            <Button Grid.Column="2" 
+                    Text="Refresh" 
+                    Command="{Binding RefreshCommand}"
+                    BackgroundColor="#5E81AC"
+                    TextColor="White"
+                    CornerRadius="5"
+                    Padding="10,8"
+                    Margin="10,0,0,0" />
+        </Grid>
+
+        <!-- Header -->
+        <Label Grid.Row="2" 
+               Text="{Binding PageInfo}" 
+               FontSize="14" 
+               TextColor="Gray" />
+
+        <!-- Customer List -->
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Customers}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="0" BackgroundColor="White" Padding="15" Margin="0,0,0,10">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="5">
+                            
+                            <!-- Customer Name and Status -->
+                            <Label Grid.Row="0" Grid.Column="0" 
+                                   Text="{Binding FullName}" 
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            
+                            <Label Grid.Row="0" Grid.Column="1" 
+                                   Text="{Binding Status}" 
+                                   FontSize="12"
+                                   BackgroundColor="#E8F5E8"
+                                   TextColor="#2E7D32"
+                                   Padding="8,4"
+                                   VerticalOptions="Center" />
+                            
+                            <!-- Company and Email -->
+                            <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Company}" 
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#1976D2" />
+                            
+                            <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Email}" 
+                                   FontSize="14"
+                                   TextColor="#666" />
+                            
+                            <!-- Details -->
+                            <StackLayout Grid.Row="3" Grid.Column="0" Orientation="Horizontal" Spacing="15">
+                                <Label Text="{Binding ResponsibleDepartment}" 
+                                       FontSize="12"
+                                       BackgroundColor="#E3F2FD"
+                                       TextColor="#1976D2"
+                                       Padding="6,3" />
+                                
+                                <Label Text="{Binding Source}" 
+                                       FontSize="12"
+                                       BackgroundColor="#F3E5F5"
+                                       TextColor="#7B1FA2"
+                                       Padding="6,3" />
+                                
+                                <Label Text="{Binding CreatedDate, StringFormat='{0:MMM yyyy}'}" 
+                                       FontSize="12"
+                                       BackgroundColor="#FFF3E0"
+                                       TextColor="#F57C00"
+                                       Padding="6,3" />
+                            </StackLayout>
+                            
+                            <Label Grid.Row="3" Grid.Column="1" 
+                                   Text="{Binding PotentialValue, StringFormat='{0:C0}'}" 
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#2E7D32"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Pagination Controls -->
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <Button Grid.Column="0" 
+                    Text="← Previous" 
+                    Command="{Binding PreviousPageCommand}"
+                    IsEnabled="{Binding CanGoToPreviousPage}"
+                    BackgroundColor="#5E81AC"
+                    TextColor="White"
+                    CornerRadius="5"
+                    Padding="15,10" />
+            
+            <Label Grid.Column="1" 
+                   Text="{Binding PageInfo}" 
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   FontAttributes="Bold" />
+            
+            <Button Grid.Column="2" 
+                    Text="Next →" 
+                    Command="{Binding NextPageCommand}"
+                    IsEnabled="{Binding CanGoToNextPage}"
+                    BackgroundColor="#5E81AC"
+                    TextColor="White"
+                    CornerRadius="5"
+                    Padding="15,10" />
+        </Grid>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="0" Grid.RowSpan="5"
+                          IsVisible="{Binding IsBusy}" 
+                          IsRunning="{Binding IsBusy}"
+                          Color="#5E81AC"
+                          HeightRequest="50"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center" />
+
+    </Grid>
+
+</ContentPage>
